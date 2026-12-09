@@ -29,7 +29,7 @@ pipeline {
         CONTAINER_NAME  = 'gcsw-grupo-d-prod'
         APP_PORT        = '3000'
         DEPLOY_HOST     = 'host.docker.internal'
-        NOTIFY_EMAIL    = 'grupo-d@ug.edu.ec'
+        NOTIFY_EMAIL    = 'mikkail43056@gmail.com'
     }
 
     stages {
