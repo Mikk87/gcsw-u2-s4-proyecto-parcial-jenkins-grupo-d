@@ -1,0 +1,44 @@
+{
+  "name": "gcsw-u2-s4-proyecto-parcial-jenkins-grupo-d",
+  "version": "1.0.0",
+  "description": "Proyecto del Primer Parcial (U2-S4): Aplicación Web y API REST con Pipeline CI/CD automatizado en Jenkins y Docker — Grupo D (Universidad de Guayaquil).",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "build": "node scripts/build.js",
+    "test": "jest --verbose",
+    "test:ci": "jest --ci --reporters=default --reporters=jest-junit"
+  },
+  "keywords": [
+    "jenkins",
+    "ci-cd",
+    "docker",
+    "github-webhooks",
+    "express",
+    "gcsw",
+    "grupo-d"
+  ],
+  "author": "Grupo D - Gestión de la Configuración del Software (UG)",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "jest-junit": "^16.0.0",
+    "supertest": "^7.0.0"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "collectCoverageFrom": [
+      "src/**/*.js",
+      "!src/server.js",
+      "!src/public/**"
+    ],
+    "coverageDirectory": "coverage"
+  },
+  "jest-junit": {
+    "outputDirectory": "reports",
+    "outputName": "junit.xml"
+  }
+}

@@ -8,6 +8,12 @@ desktop.ini
 .idea/
 *.swp
 
+# Node.js / Build / Test artifacts
+node_modules/
+dist/
+reports/
+coverage/
+
 # Logs & Environment
 *.log
 .env

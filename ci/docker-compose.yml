@@ -1,0 +1,46 @@
+# Orquestación local del entorno CI/CD completo — Grupo D (U2-S4)
+# Servicios:
+#   1. jenkins -> Servidor CI/CD (http://localhost:8080) con Docker CLI, Node.js 22 y JCasC
+#   2. mailpit -> Servidor SMTP + bandeja web para notificaciones del pipeline (http://localhost:8025)
+#   3. tunnel  -> Túnel HTTPS público (Cloudflare Quick Tunnel) para recibir Webhooks reales de GitHub
+
+services:
+  jenkins:
+    build:
+      context: ./jenkins
+      dockerfile: Dockerfile
+    container_name: gcsw-jenkins
+    user: root
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+      - "50000:50000"
+    environment:
+      - JENKINS_ADMIN_PASSWORD=admin123
+      - CASC_JENKINS_CONFIG=/etc/jenkins/casc.yaml
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      - mailpit
+
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: gcsw-mailpit
+    restart: unless-stopped
+    ports:
+      - "8025:8025"
+      - "1025:1025"
+
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    container_name: gcsw-webhook-tunnel
+    restart: unless-stopped
+    command: tunnel --no-autoupdate --url http://jenkins:8080
+    depends_on:
+      - jenkins
+
+volumes:
+  jenkins_home:

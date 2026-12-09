@@ -1,0 +1,52 @@
+jenkins:
+  systemMessage: "Jenkins CI/CD — Universidad de Guayaquil | Gestión de la Configuración del Software — Grupo D (U2-S4)"
+  numExecutors: 2
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: "admin"
+          name: "Administrador Grupo D"
+          password: "${JENKINS_ADMIN_PASSWORD:-admin123}"
+  authorizationStrategy:
+    loggedInUsersCanDoAnything:
+      allowAnonymousRead: false
+
+security:
+  globalJobDslSecurityConfiguration:
+    useScriptSecurity: false
+
+unclassified:
+  location:
+    url: "http://localhost:8080/"
+    adminAddress: "ci-cd-jenkins@ug.edu.ec"
+  extendedEmailPublisher:
+    defaultContentType: "text/html"
+    defaultRecipients: "grupo-d@ug.edu.ec"
+    defaultSubject: "$PROJECT_NAME - Build # $BUILD_NUMBER - $BUILD_STATUS!"
+    mailAccount:
+      smtpHost: "mailpit"
+      smtpPort: "1025"
+
+jobs:
+  - script: >
+      pipelineJob('proyecto-parcial-ci-cd-grupo-d') {
+        displayName('Proyecto Parcial CI/CD — Grupo D')
+        description('Pipeline CI/CD automatizado con Jenkins, GitHub Webhooks, Jest, Docker y notificaciones SMTP (Gestión de la Configuración del Software — U2-S4).')
+        triggers {
+          githubPush()
+        }
+        definition {
+          cpsScm {
+            scm {
+              git {
+                remote {
+                  url('https://github.com/mmjacho/gcsw-u2-s4-proyecto-parcial-jenkins-grupo-d.git')
+                }
+                branch('*/main')
+              }
+            }
+            scriptPath('Jenkinsfile')
+          }
+        }
+      }

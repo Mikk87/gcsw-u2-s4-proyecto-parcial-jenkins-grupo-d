@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tablero CI/CD con Jenkins — Grupo D | Universidad de Guayaquil</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <span class="pill">Universidad de Guayaquil · FCMF · Carrera de Software</span>
+        <h1>Tablero CI/CD con Jenkins — Grupo D</h1>
+        <p class="subtitle">Gestión de la Configuración del Software (Unidad 2 — Semana 4)</p>
+      </div>
+      <div class="health-badge" id="health-badge">
+        <span class="dot"></span>
+        <span id="health-text">Verificando...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Tarjetas de trazabilidad del despliegue -->
+    <section class="deploy-grid" aria-label="Información del despliegue">
+      <div class="metric-card">
+        <span class="metric-label">Versión desplegada</span>
+        <strong class="metric-value" id="meta-version">—</strong>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Jenkins Build #</span>
+        <strong class="metric-value accent" id="meta-build">—</strong>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Commit Git</span>
+        <strong class="metric-value mono" id="meta-commit">—</strong>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Avance de Tareas</span>
+        <strong class="metric-value success" id="stat-rate">0%</strong>
+      </div>
+    </section>
+
+    <!-- Formulario de nueva tarea -->
+    <section class="panel">
+      <h2>Registrar Nueva Tarea</h2>
+      <form id="task-form" class="task-form">
+        <input type="text" id="task-title" placeholder="Título de la tarea (mín. 3 caracteres)" required minlength="3" />
+        <input type="text" id="task-desc" placeholder="Descripción breve (opcional)" />
+        <select id="task-priority" aria-label="Prioridad">
+          <option value="alta">Prioridad Alta</option>
+          <option value="media" selected>Prioridad Media</option>
+          <option value="baja">Prioridad Baja</option>
+        </select>
+        <button type="submit" class="btn-primary">Agregar</button>
+      </form>
+      <p id="form-feedback" class="feedback" role="status"></p>
+    </section>
+
+    <!-- Listado y filtros -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Lista de Tareas del Proyecto</h2>
+        <div class="filters">
+          <button class="filter-btn active" data-status="">Todas (<span id="count-total">0</span>)</button>
+          <button class="filter-btn" data-status="pendiente">Pendientes (<span id="count-pendiente">0</span>)</button>
+          <button class="filter-btn" data-status="en_progreso">En Progreso (<span id="count-progreso">0</span>)</button>
+          <button class="filter-btn" data-status="completada">Completadas (<span id="count-completada">0</span>)</button>
+        </div>
+      </div>
+      <div id="task-list" class="task-list"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <span>Desplegado automáticamente con <strong>Jenkins Pipeline + Docker + GitHub Webhooks</strong></span>
+      <span id="meta-deploy-time"></span>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
